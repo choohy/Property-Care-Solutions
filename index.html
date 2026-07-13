@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia Property Group | Property Maintenance & Cleaning Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E3A5F;
+            --accent: #2E90E6;
+            --accent-light: #E8F2FF;
+            --success: #10B981;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --bg-light: #F9FAFB;
+            --bg-white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-secondary {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .nav-button:hover {
+            color: var(--accent);
+        }
+
+        .lang-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background-color: var(--accent-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+        }
+
+        /* Services Grid */
+        .services-section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .service-card .subtitle {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            background: var(--accent-light);
+            padding: 4rem 0;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .why-choose .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 0;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: left;
+        }
+
+        .contact-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-method h4 {
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-method p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .contact-method a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #0F2437;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 0;
+            }
+
+            .button-group {
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Hidden by default for language toggle demo */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <img src="apg-logo.png" alt="Australia Property Group" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-title">Australia Property Group</span>
+                        <span class="logo-secondary">Australia • Property Solutions</span>
+                    </div>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><button class="nav-button" data-scroll="services">Services</button></li>
+                        <li><button class="nav-button" data-scroll="why-choose">Why Us</button></li>
+                        <li><button class="nav-button" data-scroll="contact">Contact</button></li>
+                        <button class="lang-toggle" id="langToggle">中文</button>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 id="hero-title">Your Complete Property Care Solution</h1>
+            <p id="hero-subtitle">Professional cleaning, maintenance, and repair services across Australia</p>
+            <p id="hero-tagline" style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 2.5rem; margin-top: -0.5rem;">Currently available in Victoria • Expanding to other states in the future</p>
+            <div class="button-group">
+                <button class="btn btn-primary" data-scroll="contact">
+                    <span id="btn-quote">Get Free Quote</span>
+                </button>
+                <button class="btn btn-secondary" data-scroll="services">
+                    <span id="btn-services">View Services</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="services-title">Our Services</h2>
+                <p id="services-desc">Comprehensive solutions for all your property needs</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Professional Cleaning -->
+                <div class="service-card">
+                    <h3 id="service1-title">🧹 Professional Cleaning</h3>
+                    <p class="subtitle" id="service1-subtitle">Domestic & Commercial</p>
+                    <ul class="service-list">
+                        <li><span id="service1-1">Domestic Cleaning</span></li>
+                        <li><span id="service1-2">Move-in & Move-out Cleaning</span></li>
+                        <li><span id="service1-3">Pre-sale Deep Cleaning</span></li>
+                        <li><span id="service1-4">Carpet Cleaning (Steam/Dry)</span></li>
+                        <li><span id="service1-5">Window Cleaning (Up to 3rd Floor)</span></li>
+                        <li><span id="service1-6">High-Pressure Water Cleaning</span></li>
+                    </ul>
+                </div>
+
+                <!-- Commercial & Industrial -->
+                <div class="service-card">
+                    <h3 id="service2-title">🏢 Commercial & Industrial</h3>
+                    <p class="subtitle" id="service2-subtitle">Business Solutions</p>
+                    <ul class="service-list">
+                        <li><span id="service2-1">Office Cleaning</span></li>
+                        <li><span id="service2-2">Retail & Shop Cleaning</span></li>
+                        <li><span id="service2-3">Warehouse & Factory Cleaning</span></li>
+                        <li><span id="service2-4">Regular Maintenance Programs</span></li>
+                        <li><span id="service2-5">Customized Cleaning Schedules</span></li>
+                    </ul>
+                </div>
+
+                <!-- Roof & Exterior -->
+                <div class="service-card">
+                    <h3 id="service3-title">🏠 Roof & Exterior Maintenance</h3>
+                    <p class="subtitle" id="service3-subtitle">Exterior Care</p>
+                    <ul class="service-list">
+                        <li><span id="service3-1">Gutter Cleaning</span></li>
+                        <li><span id="service3-2">Roof Tile Cleaning</span></li>
+                        <li><span id="service3-3">Wall Cleaning</span></li>
+                        <li><span id="service3-4">Exterior Surface Treatment</span></li>
+                        <li><span id="service3-5">Pressure Washing</span></li>
+                    </ul>
+                </div>
+
+                <!-- Gardening & Pool -->
+                <div class="service-card">
+                    <h3 id="service4-title">🌿 Gardening & Pool Services</h3>
+                    <p class="subtitle" id="service4-subtitle">Outdoor Spaces</p>
+                    <ul class="service-list">
+                        <li><span id="service4-1">Regular Garden Maintenance</span></li>
+                        <li><span id="service4-2">Pre-sale Landscaping</span></li>
+                        <li><span id="service4-3">Mulch & Ground Cover Application</span></li>
+                        <li><span id="service4-4">Professional Pool Service</span></li>
+                        <li><span id="service4-5">Seasonal Garden Care</span></li>
+                    </ul>
+                </div>
+
+                <!-- Handyman Services -->
+                <div class="service-card">
+                    <h3 id="service5-title">🔧 Handyman Services</h3>
+                    <p class="subtitle" id="service5-subtitle">Repairs & Installation</p>
+                    <ul class="service-list">
+                        <li><span id="service5-1">General Repairs</span></li>
+                        <li><span id="service5-2">Wall & Furniture Touch-ups</span></li>
+                        <li><span id="service5-3">Wall Hole Patching</span></li>
+                        <li><span id="service5-4">Roof Tile Repairs</span></li>
+                        <li><span id="service5-5">Shower Resealing & Caulking</span></li>
+                        <li><span id="service5-6">Fan Installation & Replacement</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose" id="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="why-title">Why Choose Australia Property Group?</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">📋</div>
+                    <h4 id="feature1-title">Comprehensive Services</h4>
+                    <p id="feature1-desc">One-stop solution for all your property maintenance and cleaning needs</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⭐</div>
+                    <h4 id="feature2-title">Professional & Efficient</h4>
+                    <p id="feature2-desc">Experienced team delivering quality results on every job</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h4 id="feature3-title">Transparent Pricing</h4>
+                    <p id="feature3-desc">Clear quotes with no hidden fees. Free quote on all services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 id="contact-title">Ready to Get Started?</h2>
+            <p id="contact-desc">Contact us today for a free quote. Multiple ways to reach us:</p>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <h4>📞 <span id="contact-phone-label">Phone</span></h4>
+                    <p><a href="tel:+61412109969">+61 412 109 969</a></p>
+                </div>
+
+                <div class="contact-method">
+                    <h4>✉️ <span id="contact-email-label">Email</span></h4>
+                    <p><a href="mailto:daniel@aupg.com.au">daniel@aupg.com.au</a></p>
+                </div>
+
+                <div class="contact-method">
+                    <h4>💬 <span id="contact-wechat-label">WeChat</span></h4>
+                    <p><span id="contact-wechat-id">d0412109969</span></p>
+                </div>
+            </div>
+
+            <p id="contact-note" style="margin-top: 2rem; font-size: 0.95rem;">Response within 24 hours • Free, no-obligation quotes</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Australia Property Group. All rights reserved. | Australia-wide property solutions.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple language toggle
+        const langToggle = document.getElementById('langToggle');
+        let isEnglish = true;
+
+        const translations = {
+            'hero-title': {
+                en: 'Your Complete Property Care Solution',
+                zh: '您的一站式房屋维护与清洁方案'
+            },
+            'hero-subtitle': {
+                en: 'Professional cleaning, maintenance, and repair services across Australia',
+                zh: '澳大利亚范围内的专业清洁、维护和修缮服务'
+            },
+            'hero-desc': {
+                en: 'Comprehensive • Professional • Reliable',
+                zh: '全面 • 专业 • 可靠'
+            },
+            'hero-tagline': {
+                en: 'Currently available in Victoria • Expanding to other states in the future',
+                zh: '目前在维多利亚州提供服务 • 未来将扩展至其他州'
+            },
+            'btn-quote': {
+                en: 'Get Free Quote',
+                zh: '获取免费报价'
+            },
+            'btn-services': {
+                en: 'View Services',
+                zh: '查看服务'
+            },
+            'services-title': {
+                en: 'Our Services',
+                zh: '我们的服务'
+            },
+            'services-desc': {
+                en: 'Comprehensive solutions for all your property needs',
+                zh: '满足您所有房屋需求的全面解决方案'
+            },
+            'service1-title': {
+                en: '🧹 Professional Cleaning',
+                zh: '🧹 专业清洁服务'
+            },
+            'service2-title': {
+                en: '🏢 Commercial & Industrial',
+                zh: '🏢 商业与工业服务'
+            },
+            'service3-title': {
+                en: '🏠 Roof & Exterior Maintenance',
+                zh: '🏠 屋顶与外墙维护'
+            },
+            'service4-title': {
+                en: '🌿 Gardening & Pool Services',
+                zh: '🌿 园艺与泳池服务'
+            },
+            'service5-title': {
+                en: '🔧 Handyman Services',
+                zh: '🔧 房屋维修与安装'
+            },
+            'service1-subtitle': {
+                en: 'Domestic & Commercial',
+                zh: '家庭和商业'
+            },
+            'service1-1': { en: 'Domestic Cleaning', zh: '家庭清洁' },
+            'service1-2': { en: 'Move-in & Move-out Cleaning', zh: '退房/搬入清洁' },
+            'service1-3': { en: 'Pre-sale Deep Cleaning', zh: '售房前深度清洁' },
+            'service1-4': { en: 'Carpet Cleaning (Steam/Dry)', zh: '地毯清洁（蒸汽/干洗）' },
+            'service1-5': { en: 'Window Cleaning (Up to 3rd Floor)', zh: '玻璃清洁（最高可达3楼）' },
+            'service1-6': { en: 'High-Pressure Water Cleaning', zh: '高压水枪清洗' },
+            'service2-subtitle': {
+                en: 'Business Solutions',
+                zh: '商业解决方案'
+            },
+            'service2-1': { en: 'Office Cleaning', zh: '办公室清洁' },
+            'service2-2': { en: 'Retail & Shop Cleaning', zh: '店铺清洁' },
+            'service2-3': { en: 'Warehouse & Factory Cleaning', zh: '工厂清洁' },
+            'service2-4': { en: 'Regular Maintenance Programs', zh: '定期维护计划' },
+            'service2-5': { en: 'Customized Cleaning Schedules', zh: '定制清洁时间表' },
+            'service3-subtitle': {
+                en: 'Exterior Care',
+                zh: '外部维护'
+            },
+            'service3-1': { en: 'Gutter Cleaning', zh: '雨水槽清理' },
+            'service3-2': { en: 'Roof Tile Cleaning', zh: '屋顶瓦片清洁' },
+            'service3-3': { en: 'Wall Cleaning', zh: '外墙清洗' },
+            'service3-4': { en: 'Exterior Surface Treatment', zh: '外部表面处理' },
+            'service3-5': { en: 'Pressure Washing', zh: '高压清洗' },
+            'service4-subtitle': {
+                en: 'Outdoor Spaces',
+                zh: '户外空间'
+            },
+            'service4-1': { en: 'Regular Garden Maintenance', zh: '定期园艺维护' },
+            'service4-2': { en: 'Pre-sale Landscaping', zh: '售房前园林美化' },
+            'service4-3': { en: 'Mulch & Ground Cover Application', zh: '铺设木屑/覆盖物' },
+            'service4-4': { en: 'Professional Pool Service', zh: '泳池专业维护' },
+            'service4-5': { en: 'Seasonal Garden Care', zh: '季节性园林护理' },
+            'service5-subtitle': {
+                en: 'Repairs & Installation',
+                zh: '维修和安装'
+            },
+            'service5-1': { en: 'General Repairs', zh: '设施修复' },
+            'service5-2': { en: 'Wall & Furniture Touch-ups', zh: '墙面/家具补漆' },
+            'service5-3': { en: 'Wall Hole Patching', zh: '修补墙洞' },
+            'service5-4': { en: 'Roof Tile Repairs', zh: '屋顶瓦片修理' },
+            'service5-5': { en: 'Shower Resealing & Caulking', zh: '淋浴房密封补胶' },
+            'service5-6': { en: 'Fan Installation & Replacement', zh: '风扇安装与更换' },
+            'why-title': {
+                en: 'Why Choose Australia Property Group?',
+                zh: '为什么选择澳大利亚地产集团？'
+            },
+            'feature1-title': { en: 'Comprehensive Services', zh: '覆盖面广' },
+            'feature1-desc': { en: 'One-stop solution for all your property maintenance and cleaning needs', zh: '一站式房屋维护与清洁方案' },
+            'feature2-title': { en: 'Professional & Efficient', zh: '专业高效' },
+            'feature2-desc': { en: 'Experienced team delivering quality results on every job', zh: '经验丰富的团队在每个工作中都能提供优质成果' },
+            'feature3-title': { en: 'Transparent Pricing', zh: '价格透明' },
+            'feature3-desc': { en: 'Clear quotes with no hidden fees. Free quote on all services', zh: '清晰的报价，无隐藏费用。所有服务免费报价' },
+            'contact-title': {
+                en: 'Ready to Get Started?',
+                zh: '准备好开始了吗？'
+            },
+            'contact-desc': {
+                en: 'Contact us today for a free quote. Multiple ways to reach us:',
+                zh: '立即联系我们获取免费报价。有多种方式可以联系我们：'
+            },
+            'contact-phone-label': { en: 'Phone', zh: '电话' },
+            'contact-email-label': { en: 'Email', zh: '邮箱' },
+            'contact-wechat-label': { en: 'WeChat', zh: '微信' },
+            'contact-wechat-id': { en: 'd0412109969', zh: 'd0412109969' },
+            'contact-note': {
+                en: 'Response within 24 hours • Free, no-obligation quotes',
+                zh: '24小时内回复 • 免费、无约束力的报价'
+            }
+        };
+
+        langToggle.addEventListener('click', function() {
+            isEnglish = !isEnglish;
+            langToggle.textContent = isEnglish ? '中文' : 'English';
+
+            Object.keys(translations).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[key][isEnglish ? 'en' : 'zh'];
+                }
+            });
+        });
+
+        // Smooth scroll for navigation buttons
+        document.querySelectorAll('button[data-scroll]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-scroll');
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
